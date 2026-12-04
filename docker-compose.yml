@@ -1,0 +1,22 @@
+services:
+  sifter-oracle-db:
+    image: postgres:16-alpine
+    container_name: sifter-oracle-db
+    ports:
+      - "127.0.0.1:5449:5432"
+    environment:
+      POSTGRES_USER: sifter_admin
+      POSTGRES_PASSWORD: sifter_dev_pw
+      POSTGRES_DB: sifter_template
+    volumes:
+      - ./sandbox/db/init_roles.sql:/docker-entrypoint-initdb.d/01_init_roles.sql:ro
+      - ./sandbox/db/schema.sql:/docker-entrypoint-initdb.d/02_schema.sql:ro
+      - ./sandbox/db/seed.sql:/docker-entrypoint-initdb.d/03_seed.sql:ro
+    mem_limit: 512m
+    cpus: "1.0"
+    shm_size: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sifter_admin -d sifter_template"]
+      interval: 3s
+      timeout: 3s
+      retries: 10

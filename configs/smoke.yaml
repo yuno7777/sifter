@@ -1,0 +1,13 @@
+base_model: "HuggingFaceTB/SmolLM2-135M-Instruct"
+load_in_4bit: false
+max_seq_length: 512
+lora_r: 8
+lora_alpha: 16
+num_generations: 2
+max_prompt_length: 256
+max_completion_length: 192
+overlong_buffer_len: 48
+sft_max_steps: 6
+rlvr_max_steps: 6
+eval_k: 3
+tasks_limit: 12

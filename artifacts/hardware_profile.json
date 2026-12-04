@@ -1,0 +1,31 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+  "cpu_count": 16,
+  "ram_gb": 15.8,
+  "torch_version": "2.6.0+cu124",
+  "cuda_available": true,
+  "cuda_version": "12.4",
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "vram_gb": 8.0,
+  "bitsandbytes_available": true,
+  "unsloth_available": false,
+  "docker_server_version": "29.9.1",
+  "selected_profile": "gpu_8gb",
+  "recommended_base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "timestamp_utc": "2026-11-29T21:38:07.226685+00:00",
+  "base_model_info": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "local_snapshot_path": "C:\\Users\\Abhi\\.cache\\huggingface\\hub\\models--Qwen--Qwen2.5-1.5B-Instruct\\snapshots\\989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "vocab_size": 151665,
+    "hidden_size": 1536,
+    "num_hidden_layers": 28,
+    "approx_param_count": 1887043584,
+    "local_load_verified": true
+  },
+  "pdf_renderer": {
+    "engine": "playwright_chromium",
+    "ok": true,
+    "error": null
+  }
+}

@@ -1,0 +1,12 @@
+host: "127.0.0.1"
+port: 5449
+admin_user: "sifter_admin"
+admin_password: "sifter_dev_pw"
+readonly_user: "sifter_readonly"
+readonly_password: "sifter_ro_pw"
+template_db: "sifter_template"
+per_turn_timeout_ms: 3000
+work_mem: "16MB"
+max_turns: 3
+max_rows_preview: 15
+float_tolerance: 0.0001

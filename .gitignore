@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Large model checkpoints (keep adapter_config.json metadata & metrics tracked)
+artifacts/checkpoints/*/*.safetensors
+artifacts/checkpoints/*/tokenizer.json
+artifacts/checkpoints/*/vocab.json
+artifacts/checkpoints/*/merges.txt
+artifacts/checkpoints/*/optimizer.pt
+artifacts/checkpoints/*/rng_state.pth
+artifacts/checkpoints/*/scheduler.pt
+artifacts/checkpoints/*/training_args.bin
+artifacts/tmp/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

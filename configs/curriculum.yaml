@@ -1,0 +1,11 @@
+seed: 42
+target_tasks_per_tier:
+  tier_1_basic_nulls: 20
+  tier_2_joins_soft_delete: 20
+  tier_3_ctes_windows: 20
+  tier_4_adversarial_edge_cases: 20
+splits:
+  train: 0.70
+  val: 0.15
+  held_out: 0.15
+dedup_jaccard_threshold: 0.85
