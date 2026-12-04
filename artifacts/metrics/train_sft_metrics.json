@@ -1,0 +1,58 @@
+{
+  "stage": "sft_cold_start",
+  "mode": "gpu",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "loader_backend": "transformers_bnb_4bit_nf4",
+  "dataset_path": "artifacts\\datasets\\sft_winners.jsonl",
+  "num_examples": 3,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "global_steps": 8,
+  "final_loss": 1.6941,
+  "loss_history": [
+    {
+      "step": 1,
+      "loss": 1.6219,
+      "learning_rate": 0.0
+    },
+    {
+      "step": 2,
+      "loss": 2.2436,
+      "learning_rate": 0.0002
+    },
+    {
+      "step": 3,
+      "loss": 2.1462,
+      "learning_rate": 0.0001900968867902419
+    },
+    {
+      "step": 4,
+      "loss": 1.9294,
+      "learning_rate": 0.00016234898018587337
+    },
+    {
+      "step": 5,
+      "loss": 1.1742,
+      "learning_rate": 0.00012225209339563145
+    },
+    {
+      "step": 6,
+      "loss": 1.5141,
+      "learning_rate": 7.774790660436858e-05
+    },
+    {
+      "step": 7,
+      "loss": 1.5207,
+      "learning_rate": 3.7651019814126654e-05
+    },
+    {
+      "step": 8,
+      "loss": 1.4026,
+      "learning_rate": 9.903113209758096e-06
+    }
+  ],
+  "elapsed_seconds": 44.74,
+  "gpu_hours": 0.01243,
+  "peak_vram_gb": 3.728,
+  "adapter_output_dir": "artifacts\\checkpoints\\sft_lora"
+}
