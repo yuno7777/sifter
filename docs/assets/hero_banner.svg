@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" width="1120" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#115E59"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="50%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1120" height="260" rx="16" fill="url(#bg)"/>
+  <rect width="1120" height="260" rx="16" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1120" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Left geometric funnel emblem -->
+  <g transform="translate(64, 58)">
+    <rect x="0" y="0" width="136" height="136" rx="20" fill="#0F172A" fill-opacity="0.7" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.5"/>
+    <!-- Funnel layers -->
+    <polygon points="24,28 112,28 92,58 44,58" fill="#1E293B" stroke="#5EEAD4" stroke-width="1.5"/>
+    <polygon points="44,64 92,64 78,92 58,92" fill="#0D9488" stroke="#99F6E4" stroke-width="1.5"/>
+    <rect x="61" y="98" width="14" height="18" rx="3" fill="#F59E0B"/>
+    <!-- Particles -->
+    <circle cx="42" cy="18" r="3" fill="#94A3B8"/>
+    <circle cx="68" cy="15" r="3.5" fill="#2DD4BF"/>
+    <circle cx="94" cy="18" r="3" fill="#F59E0B"/>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="232" y="112" font-family="Segoe UI, Inter, -apple-system, sans-serif" font-size="60" font-weight="800" letter-spacing="3" fill="#FFFFFF">SIFTER</text>
+  <rect x="232" y="126" width="84" height="4" rx="2" fill="url(#accent)"/>
+  <text x="232" y="162" font-family="Segoe UI, Inter, -apple-system, sans-serif" font-size="20" font-weight="500" fill="#CCFBF1">
+    Verifier-Backed Synthetic Data &amp; 2-Stage Post-Training Flywheel
+  </text>
+  <text x="232" y="192" font-family="Segoe UI, Inter, -apple-system, sans-serif" font-size="14.5" fill="#94A3B8">
+    PostgreSQL 16 Execution Oracle  •  AST Anti-Cheat  •  Dynamic Sampling  •  8 GB VRAM QLoRA SFT → DAPO / Dr. GRPO
+  </text>
+
+  <!-- Right mini pipeline pill stack -->
+  <g transform="translate(888, 56)" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700">
+    <rect x="0" y="0" width="176" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <circle cx="18" cy="16" r="4.5" fill="#38BDF8"/>
+    <text x="32" y="20" fill="#E2E8F0">1. Grounded Tasks</text>
+
+    <rect x="0" y="42" width="176" height="32" rx="8" fill="#1E293B" stroke="#0D9488"/>
+    <circle cx="18" cy="58" r="4.5" fill="#2DD4BF"/>
+    <text x="32" y="62" fill="#E2E8F0">2. Postgres Oracle</text>
+
+    <rect x="0" y="84" width="176" height="32" rx="8" fill="#1E293B" stroke="#D97706"/>
+    <circle cx="18" cy="100" r="4.5" fill="#F59E0B"/>
+    <text x="32" y="104" fill="#E2E8F0">3. Dynamic Sampling</text>
+
+    <rect x="0" y="126" width="176" height="32" rx="8" fill="#0D9488" fill-opacity="0.22" stroke="#2DD4BF"/>
+    <circle cx="18" cy="142" r="4.5" fill="#5EEAD4"/>
+    <text x="32" y="146" fill="#FFFFFF">4. SFT → DAPO LoRA</text>
+  </g>
+</svg>
