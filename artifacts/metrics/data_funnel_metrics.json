@@ -1,0 +1,29 @@
+{
+  "total_rollouts": 40,
+  "format_valid_rollouts": 8,
+  "format_valid_pct": 20.0,
+  "oracle_passed_rollouts": 3,
+  "hack_free_passed_rollouts": 3,
+  "deduplicated_ast_winners": 3,
+  "deduplicated_sft_winners": 3,
+  "verification_yield_pct": 7.5,
+  "reward_hacks_flagged": 0,
+  "dynamic_sampling": {
+    "total_prompt_groups": 10,
+    "retained_groups": 2,
+    "all_pass_dropped": 0,
+    "all_fail_dropped": 8,
+    "dynamic_sampling_drop_rate_pct": 80.0,
+    "all_pass_drop_rate_pct": 0.0,
+    "all_fail_drop_rate_pct": 80.0
+  },
+  "collection_meta": {
+    "mode": "gpu",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "loader_backend": "transformers_cuda_bf16",
+    "tasks_collected": 10,
+    "group_size_G": 4,
+    "elapsed_seconds": 483.71,
+    "peak_vram_gb": 3.35
+  }
+}
