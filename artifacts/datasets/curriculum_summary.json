@@ -1,0 +1,26 @@
+{
+  "schema_tables": [
+    "customers",
+    "inventory_snapshots",
+    "invoices",
+    "order_items",
+    "orders",
+    "products",
+    "refunds",
+    "warehouses"
+  ],
+  "total_verified_tasks": 80,
+  "tier_counts": {
+    "tier_1_basic_nulls": 20,
+    "tier_2_joins_soft_delete": 20,
+    "tier_3_ctes_windows": 20,
+    "tier_4_adversarial_edge_cases": 20
+  },
+  "splits": {
+    "train": 56,
+    "val": 12,
+    "held_out": 12
+  },
+  "adaptive_tier4_added": 0,
+  "zero_leakage_verified": true
+}
