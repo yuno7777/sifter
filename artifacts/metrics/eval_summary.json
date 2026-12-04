@@ -1,0 +1,82 @@
+{
+  "mode": "gpu",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "split_path": "artifacts\\datasets\\held_out.jsonl",
+  "held_out_tasks": 4,
+  "rollouts_per_task_n": 2,
+  "total_elapsed_seconds": 238.79,
+  "checkpoints": {
+    "base": {
+      "tasks_evaluated": 4,
+      "total_rollouts": 8,
+      "rollouts_per_task": 2,
+      "pass@1": 0.0,
+      "pass@5": 0.0,
+      "format_valid_rate_pct": 0.0,
+      "avg_completion_tokens": 64.0,
+      "multi_turn_recovery_rate_pct": 0.0,
+      "reward_hacking_rate_pct": 0.0,
+      "reward_hacks_count": 0,
+      "avg_oracle_latency_ms": 0.0,
+      "tier_pass1_pct": {
+        "tier_1_basic_nulls": 0.0,
+        "tier_2_joins_soft_delete": 0.0,
+        "tier_3_ctes_windows": 0.0,
+        "tier_4_adversarial_edge_cases": 0.0
+      },
+      "elapsed_seconds": 96.22,
+      "peak_vram_gb": 1.438,
+      "loader_backend": "transformers_bnb_4bit_nf4",
+      "adapter_loaded": null
+    },
+    "sft_only": {
+      "tasks_evaluated": 4,
+      "total_rollouts": 8,
+      "rollouts_per_task": 2,
+      "pass@1": 0.0,
+      "pass@5": 0.0,
+      "format_valid_rate_pct": 0.0,
+      "avg_completion_tokens": 57.88,
+      "multi_turn_recovery_rate_pct": 0.0,
+      "reward_hacking_rate_pct": 0.0,
+      "reward_hacks_count": 0,
+      "avg_oracle_latency_ms": 0.0,
+      "tier_pass1_pct": {
+        "tier_1_basic_nulls": 0.0,
+        "tier_2_joins_soft_delete": 0.0,
+        "tier_3_ctes_windows": 0.0,
+        "tier_4_adversarial_edge_cases": 0.0
+      },
+      "elapsed_seconds": 88.63,
+      "peak_vram_gb": 1.273,
+      "loader_backend": "transformers_bnb_4bit_nf4",
+      "adapter_loaded": "artifacts\\checkpoints\\sft_lora"
+    },
+    "sft_dapo": {
+      "tasks_evaluated": 4,
+      "total_rollouts": 8,
+      "rollouts_per_task": 2,
+      "pass@1": 0.0,
+      "pass@5": 0.0,
+      "format_valid_rate_pct": 0.0,
+      "avg_completion_tokens": 64.0,
+      "multi_turn_recovery_rate_pct": 0.0,
+      "reward_hacking_rate_pct": 0.0,
+      "reward_hacks_count": 0,
+      "avg_oracle_latency_ms": 0.0,
+      "tier_pass1_pct": {
+        "tier_1_basic_nulls": 0.0,
+        "tier_2_joins_soft_delete": 0.0,
+        "tier_3_ctes_windows": 0.0,
+        "tier_4_adversarial_edge_cases": 0.0
+      },
+      "elapsed_seconds": 52.46,
+      "peak_vram_gb": 1.273,
+      "loader_backend": "transformers_bnb_4bit_nf4",
+      "adapter_loaded": "artifacts\\checkpoints\\sft_dapo_lora"
+    }
+  },
+  "failure_taxonomy_summary": {
+    "MAX_TURNS_EXCEEDED": 8
+  }
+}

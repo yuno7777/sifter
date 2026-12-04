@@ -1,0 +1,39 @@
+{
+  "checkpoint": "sft_dapo",
+  "total_failing_rollouts": 8,
+  "bucket_counts": {
+    "MAX_TURNS_EXCEEDED": 8
+  },
+  "bucket_percentages": {
+    "MAX_TURNS_EXCEEDED": 100.0
+  },
+  "representative_examples": [
+    {
+      "task_id": "sifter_tier_1_020",
+      "tier": "tier_1_basic_nulls",
+      "bucket": "MAX_TURNS_EXCEEDED",
+      "prompt": "Compute total available inventory (quantity_on_hand - reserved_qty) captured on 2025-12-01 UTC.",
+      "candidate_sql": null,
+      "error_type": "MAX_TURNS_EXCEEDED",
+      "reference_sql": "SELECT SUM(quantity_on_hand - reserved_qty) AS total_available FROM inventory_snapshots WHERE captured_at = TIMESTAMPTZ '2025-12-01 00:00:00+00';"
+    },
+    {
+      "task_id": "sifter_tier_2_035",
+      "tier": "tier_2_joins_soft_delete",
+      "bucket": "MAX_TURNS_EXCEEDED",
+      "prompt": "Calculate average order item count per non-deleted order for each order status.",
+      "candidate_sql": null,
+      "error_type": "MAX_TURNS_EXCEEDED",
+      "reference_sql": "SELECT status, AVG(item_cnt) AS avg_items FROM (SELECT o.order_id, o.status, COUNT(oi.order_item_id) AS item_cnt FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.deleted_at IS NULL GROUP BY o.order_id, o.status) sub GROUP BY status;"
+    },
+    {
+      "task_id": "sifter_tier_3_050",
+      "tier": "tier_3_ctes_windows",
+      "bucket": "MAX_TURNS_EXCEEDED",
+      "prompt": "For each product, calculate the net change in quantity_on_hand between 2025-10-01 and 2025-12-01 across all warehouses, returning product_id and delta_qty.",
+      "candidate_sql": null,
+      "error_type": "MAX_TURNS_EXCEEDED",
+      "reference_sql": "WITH oct AS (SELECT product_id, SUM(quantity_on_hand) AS q_oct FROM inventory_snapshots WHERE captured_at = TIMESTAMPTZ '2025-10-01 00:00:00+00' GROUP BY product_id), dec AS (SELECT product_id, SUM(quantity_on_hand) AS q_dec FROM inventory_snapshots WHERE captured_at = TIMESTAMPTZ '2025-12-01 00:00:00+00' GROUP BY product_id) SELECT dec.product_id, dec.q_dec - oct.q_oct AS delta_qty FROM dec JOIN oct ON dec.product_id = oct.product_id;"
+    }
+  ]
+}
