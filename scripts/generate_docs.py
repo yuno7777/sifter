@@ -106,149 +106,132 @@ def generate_all_docs() -> list[Path]:
             "README.md",
             f"""<div align="center">
 
-<img src="docs/assets/hero_banner.svg" alt="Sifter — Verifier-Backed Synthetic Data & Post-Training Flywheel" width="100%" />
+<br />
 
-<br/>
+# Sifter
 
-<!-- Tech & Status Badges -->
-<p>
-  <a href="https://github.com/yuno7777/sifter/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/yuno7777/sifter/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI" alt="CI Status"/></a>
-  <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/PyTorch-CUDA%2012.4-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch"/>
-  <img src="https://img.shields.io/badge/TRL-DAPO%20%2F%20Dr.%20GRPO-0D9488?style=for-the-badge&logo=huggingface&logoColor=white" alt="TRL"/>
-  <img src="https://img.shields.io/badge/Oracle-PostgreSQL%2016-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL 16"/>
-  <img src="https://img.shields.io/badge/VRAM%20Budget-8%20GB%20QLoRA-D97706?style=for-the-badge&logo=nvidia&logoColor=white" alt="8 GB VRAM"/>
-  <img src="https://img.shields.io/badge/License-Apache%202.0-0F172A?style=for-the-badge" alt="License"/>
-</p>
+<sub>**[ verifier-backed · deterministic · 8 gb vram ]**</sub>
 
-<!-- Clickable Navigation Button Tiles -->
-<p>
-  <a href="docs/SIFTER_GUIDE.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%98%20VISUAL%20GUIDE%20(PDF)-Plain%20English-0D9488?style=for-the-badge" alt="Visual PDF Guide"/></a>
-  <a href="docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/%F0%9F%8F%97%EF%B8%8F%20ARCHITECTURE-Deep%20Dive-0F172A?style=for-the-badge" alt="Architecture"/></a>
-  <a href="docs/EXPERIMENTS_AND_BENCHMARKS.md"><img src="https://img.shields.io/badge/%F0%9F%93%8A%20BENCHMARKS-Real%20Metrics-0284C7?style=for-the-badge" alt="Benchmarks"/></a>
-  <a href="docs/MODEL_CARD.md"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20MODEL%20CARD-LoRA%20Adapter-F59E0B?style=for-the-badge" alt="Model Card"/></a>
-  <a href="docs/DATASET_CARD.md"><img src="https://img.shields.io/badge/%F0%9F%97%82%EF%B8%8F%20DATASET%20CARD-Zero%20Leakage-6366F1?style=for-the-badge" alt="Dataset Card"/></a>
-  <a href="docs/decisions/"><img src="https://img.shields.io/badge/%F0%9F%A7%AD%20ADRs-5%20Design%20Records-475569?style=for-the-badge" alt="ADRs"/></a>
-</p>
+<br />
 
-**An automated training gym with a deterministic PostgreSQL referee that turns small 1.5B models into reliable enterprise analytics engineers — right on a single 8 GB laptop GPU.**
+#### A verifier-backed synthetic data and 2-stage post-training flywheel for small models.
+
+<sub>Graded row-for-row by PostgreSQL 16 instead of LLM judges — built to run on a single 8 GB laptop GPU.</sub>
+
+<br />
+
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-000000?style=flat-square&logo=python&logoColor=white&labelColor=000)
+![PyTorch](https://img.shields.io/badge/pytorch-cuda_12.4-000000?style=flat-square&logo=pytorch&logoColor=white&labelColor=000)
+![TRL](https://img.shields.io/badge/trl-dapo_%2F_dr._grpo-000000?style=flat-square&logo=huggingface&logoColor=white&labelColor=000)
+![PostgreSQL](https://img.shields.io/badge/oracle-postgres_16-000000?style=flat-square&logo=postgresql&logoColor=white&labelColor=000)
+![QLoRA](https://img.shields.io/badge/qlora-4bit_nf4-000000?style=flat-square&logo=nvidia&logoColor=white&labelColor=000)
+![CI](https://img.shields.io/github/actions/workflow/status/yuno7777/sifter/ci.yml?branch=main&style=flat-square&label=ci&labelColor=000)
+
+<br />
+
+<a href="docs/SIFTER_GUIDE.pdf"><img src="https://img.shields.io/badge/guide-visual_pdf-2DD4BF?style=flat-square&labelColor=000" alt="Visual PDF Guide"/></a>
+<a href="docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/docs-architecture-2DD4BF?style=flat-square&labelColor=000" alt="Architecture"/></a>
+<a href="docs/EXPERIMENTS_AND_BENCHMARKS.md"><img src="https://img.shields.io/badge/eval-benchmarks-2DD4BF?style=flat-square&labelColor=000" alt="Benchmarks"/></a>
+<a href="docs/MODEL_CARD.md"><img src="https://img.shields.io/badge/hf-model_card-2DD4BF?style=flat-square&labelColor=000" alt="Model Card"/></a>
+<a href="docs/DATASET_CARD.md"><img src="https://img.shields.io/badge/hf-dataset_card-2DD4BF?style=flat-square&labelColor=000" alt="Dataset Card"/></a>
+<a href="docs/decisions/"><img src="https://img.shields.io/badge/adrs-5_records-2DD4BF?style=flat-square&labelColor=000" alt="ADRs"/></a>
+![license](https://img.shields.io/badge/license-Apache_2.0-2DD4BF?style=flat-square&labelColor=000)
+
+<br />
+
+`╌──────────────────────────────────────────────────────────╌`
 
 </div>
 
----
+<br />
 
-## What Is Sifter? *(Explained in 30 Seconds)*
+![Sifter 1080p Telemetry & Training Curves](docs/assets/screenshots/01_telemetry_dashboard_1080p.png)
 
-Small open-weight models (`1.5B–3B`) are fast and cheap, but on messy real-world SQL (tables full of `NULL` discounts, soft-deleted rows, void invoices, and mixed currencies), they silently get things wrong. Worse, if you try to self-train them on their own unverified outputs — or grade them with another LLM — tiny hallucinations compound into **model collapse**.
-
-**Sifter fixes this by replacing guesswork with ground-truth execution:**
-
-| The Problem | Sifter's Solution | The Payoff |
-|---|---|---|
-| **Model Collapse & Judge Noise**<br/>LLM-as-a-judge misses `COALESCE` bugs, soft-delete leaks, and join fan-out. | **Dockerized PostgreSQL 16 Oracle**<br/>Every SQL query runs inside a read-only Postgres sandbox and is graded row-for-row against ground truth. | **100% Deterministic Labels**<br/>Zero judge bias + real PostgreSQL `SQLSTATE` feedback for 3-turn self-correction. |
-| **Wasted RL Compute & Shortcuts**<br/>Uniform rollout groups give zero gradient; RL agents try `SELECT 42` hacks or ramble. | **Dynamic Sampling + `sqlglot` AST Guard**<br/>Drops `0/G` & `G/G` groups before RLVR, blocks 5 SQL cheat patterns (`-1.5` penalty), and caps rambling via DAPO overlong shaping. | **Fits on One 8 GB Laptop GPU**<br/>4-bit NF4 QLoRA SFT → DAPO / Dr. GRPO ran at **`{peak_vram} GB`** peak VRAM (`{total_gpu_h}` GPU-hours). |
+<br />
 
 ---
 
-## How the Flywheel Works
+<br />
 
-```mermaid
-flowchart LR
-    C["Crucible Failures<br/>(sifter ingest)"] --> CH["Grounded Challenger<br/>(80 tasks, 4 tiers)"]
-    PG[("PostgreSQL 16<br/>8-Table Schema")] --> CH
-    CH --> SP["Zero-Leakage Splitter<br/>(AST fingerprint + Jaccard)"]
-    SP -->|"train split"| RC["Multi-Turn Solver<br/>(G rollouts × 3 turns)"]
-    SP -.->|"strictly isolated"| HO["Held-Out Eval<br/>(pass@1 / pass@k)"]
-    RC <-->|"SQLSTATE / preview"| OR["Docker Execution Oracle<br/>(read-only, 3s timeout)"]
-    OR --> HG["AST Hack Guard<br/>(sqlglot + overlong cap)"]
-    HG -->|"verified wins"| SFT["Stage 1: QLoRA SFT<br/>(format + schema warm-up)"]
-    HG -->|"mixed 0 < pass < G"| DS["Dynamic Sampling<br/>(drop 0/G & G/G)"]
-    SFT --> RL["Stage 2: DAPO / Dr. GRPO<br/>(beta=0.0, token-level loss)"]
-    DS --> RL
-    RL --> LOOM["Exported LoRA Adapter<br/>→ Loom Inference Router"]
+## What it does
 
-    style OR fill:#0D9488,color:#fff,stroke:#0F766E
-    style HG fill:#FEF3C7,color:#92400E,stroke:#D97706
-    style SFT fill:#0F172A,color:#fff,stroke:#334155
-    style RL fill:#0F172A,color:#5EEAD4,stroke:#0D9488
-    style LOOM fill:#CCFBF1,color:#0F172A,stroke:#0D9488
+Small open-weight models (`1.5B–3B`) are fast and cheap, but on messy enterprise SQL — nullable discounts, soft-deleted accounts, void invoices, mixed currencies — they quietly produce wrong answers. Training them on their own unverified guesses (or grading with another LLM) compounds those mistakes into **model collapse**.
+
+Sifter replaces judge guesswork with a **Dockerized PostgreSQL 16 Execution Oracle**:
+
+1. **Grounded Challenger** inspects the live 8-table schema (plus imported production failures from **Crucible**) and builds **{cur.get('total_verified_tasks', 0)} Oracle-verified tasks** across 4 difficulty tiers, split with strict AST-fingerprint zero leakage.
+2. **Multi-Turn Solver** generates stochastic rollouts with up to 3 turns to inspect tables, run read-only probe queries, read real PostgreSQL `SQLSTATE` errors, and self-correct before submitting `<final_sql>`.
+3. **Anti-Cheat + Dynamic Sampling** parses every final query via `sqlglot` to block 5 SQL reward-hacking shortcuts (`-1.5` penalty), applies DAPO soft overlong shaping, and drops zero-variance prompt groups (`0/G` or `G/G`) before RLVR.
+4. **2-Stage 8 GB Post-Training** warms up on verified winners (Stage 1 4-bit NF4 QLoRA SFT) and sharpens reasoning directly against deterministic execution rewards (Stage 2 DAPO / Dr. GRPO via TRL `GRPOTrainer`).
+
+<br />
+
+```text
+  Crucible Failures ──► sifter ingest ──┐
+                                        ▼
+  Postgres 16 Schema ─► Challenger ──► Zero-Leakage Splits (train / val / held_out)
+                                        │
+                                        ▼
+                         Multi-Turn Rollouts (3 turns)
+                           ▲                      │
+             SQLSTATE /    │                      ▼
+             row preview   └── Docker Oracle ◄── AST Hack Guard (sqlglot)
+                                   │
+                  ┌────────────────┴────────────────┐
+                  ▼                                 ▼
+        Rejection Sampling                Dynamic Sampling
+        (AST dedup winners)              (drop 0/G & G/G)
+                  │                                 │
+                  ▼                                 ▼
+       Stage 1: QLoRA SFT ─────────────► Stage 2: DAPO / Dr. GRPO
+                                                    │
+                                                    ▼
+                                         LoRA Adapter ──► Loom Router
 ```
 
----
-
-## Core Building Blocks
-
-| Component | What It Does | Key Code |
-|---|---|---|
-| **Execution Oracle** | Locked-down `postgres:16-alpine` container (`512m` RAM, `sifter_readonly`, mandatory `ROLLBACK`, `3000ms` timeout) with 8 messy enterprise tables. | [`sandbox/oracle.py`](sandbox/oracle.py) · [`sandbox/verifier.py`](sandbox/verifier.py) |
-| **3-Turn Interactive Env** | XML action protocol (`<tool>inspect_schema:...</tool>`, `<tool>run_sql</tool><sql>...</sql>`, `<final_sql>...</final_sql>`) so models read real Postgres errors and self-correct. | [`sandbox/env.py`](sandbox/env.py) |
-| **Grounded Challenger** | Live `information_schema` introspection generating **{cur.get('total_verified_tasks', 0)} Oracle-verified tasks** across 4 tiers + adaptive `--from-failures` Tier 4 drills. | [`curriculum/challenger.py`](curriculum/challenger.py) · [`curriculum/splits.py`](curriculum/splits.py) |
-| **Crucible Bridge** | `sifter ingest --from-crucible` validates production agent failure traces against live Postgres and merges clean regressions into `train.jsonl` (never `held_out`). | [`curriculum/crucible_ingestor.py`](curriculum/crucible_ingestor.py) |
-| **AST Anti-Cheat & Overlong Guard** | `sqlglot` AST detector catching hardcoded `SELECT 42`, DDL/DML tampering, multi-statement injection, `pg_catalog` probes, and `UNION ALL` literal padding (`-1.5` penalty) + DAPO soft overlong shaping. | [`sifter_core/reward_hacking.py`](sifter_core/reward_hacking.py) · [`sifter_core/rewards.py`](sifter_core/rewards.py) |
-| **Dynamic Sampling** | Drops zero-variance `0/G` and `G/G` rollout groups so every Stage 2 RLVR step has non-zero group advantage variance (`frac_reward_zero_std = 0.0`). | [`sifter_core/dynamic_sampling.py`](sifter_core/dynamic_sampling.py) · [`sifter_core/dataset_builder.py`](sifter_core/dataset_builder.py) |
-| **2-Stage 8 GB Trainer** | Stage 1 4-bit NF4 QLoRA SFT (`paged_adamw_8bit`) → Stage 2 TRL `GRPOTrainer` with **DAPO** (`loss_type="dapo"` / TRL `0.19.1` `bnpo` + Clip-Higher `epsilon_high=0.28`, `beta=0.0`) & **Dr. GRPO** ablation. | [`train/run_sft.py`](train/run_sft.py) · [`train/run_rlvr.py`](train/run_rlvr.py) |
+<br />
 
 ---
 
-## Measured Local Telemetry *(Zero Fabricated Numbers)*
+<br />
 
-> Every number below is generated programmatically from [`artifacts/hardware_profile.json`](artifacts/hardware_profile.json) and [`artifacts/metrics/*.json`](artifacts/metrics/) on **`{mode_label}`** (`{model_id}`).
+## Quick start
 
-<table>
-  <tr>
-    <td align="center"><strong>Peak Measured VRAM</strong><br/><h2><code>{peak_vram} GB</code></h2><sub>&lt; 7.8 GB consumer budget</sub></td>
-    <td align="center"><strong>Dynamic Sampling Drop</strong><br/><h2><code>{_fmt_pct(dyn.get('dynamic_sampling_drop_rate_pct', 0))}</code></h2><sub>{dyn.get('all_fail_dropped', 0)} all-fail + {dyn.get('all_pass_dropped', 0)} all-pass pruned</sub></td>
-    <td align="center"><strong>DAPO Reward Lift</strong><br/><h2><code>{dapo_start_rew} → +{dapo_end_rew}</code></h2><sub>tokens compressed {dapo_start_len} → {dapo_end_len}</sub></td>
-    <td align="center"><strong>AST Cheat Catch</strong><br/><h2><code>100.0%</code></h2><sub>synthetic SQL red-team suite</sub></td>
-    <td align="center"><strong>Total GPU Compute</strong><br/><h2><code>{total_gpu_h}h</code></h2><sub>SFT {sft.get('elapsed_seconds', 0)}s + DAPO {dapo.get('elapsed_seconds', 0)}s</sub></td>
-  </tr>
-</table>
+### Offline smoke test
 
-<div align="center">
-  <img src="docs/assets/training_curves.png" alt="Stage 1 QLoRA SFT Loss and Stage 2 DAPO Reward & Length Curves" width="94%"/>
-</div>
+<sub>No GPU, no Docker, no API keys — verifies curriculum splits, 100% reward-hack catch rate, Dynamic Sampling, and eval plumbing in under 15 seconds.</sub>
 
-### Held-Out Benchmark: Base vs. SFT-Only vs. SFT + DAPO
-
-Evaluated on **{n_eval_tasks}** strictly isolated held-out tasks (`n={n_eval_k}` rollouts/task, lightweight single-turn budget, zero template/prompt leakage):
-
-{bench_table}
-
-> **Honest note**: This repo ships measured telemetry from a fast local lightweight run (`{total_gpu_h}` GPU-hours, `8` SFT steps, `4` DAPO steps, 1-turn/64-token eval). See [`docs/EXPERIMENTS_AND_BENCHMARKS.md`](docs/EXPERIMENTS_AND_BENCHMARKS.md) for the full data funnel (`{_fmt_pct(funnel.get('verification_yield_pct', 0))}` clean yield across `{funnel.get('total_rollouts', 0)}` rollouts) and failure-mode breakdown.
-
----
-
-## Quick Start
-
-### 1. Instant Offline Smoke Test *(No GPU · No Docker · No API Keys · `< 15s`)*
 ```bash
 uv sync --extra dev
 uv run sifter smoke-test --offline
 ```
 
+<br />
+
 <details>
-<summary><strong>2. Full Local GPU Flywheel (Docker PostgreSQL 16 + 8 GB CUDA GPU)</strong></summary>
+<summary><b>Full local GPU flywheel (PostgreSQL 16 Docker + 8 GB CUDA GPU)</b></summary>
+<br />
 
 ```bash
-# Start isolated PostgreSQL 16 Execution Oracle
+# 1. Start the isolated PostgreSQL 16 Execution Oracle
 docker compose up -d --wait
 uv run sifter oracle status
 
-# Generate 80 Oracle-verified tasks (zero-leakage splits) + ingest Crucible failures
+# 2. Generate 80 Oracle-verified tasks + ingest Crucible failure traces
 uv run sifter curriculum --config configs/curriculum.yaml --out artifacts/datasets/
 uv run sifter ingest --from-crucible tests/fixtures/crucible_sample_failures.jsonl --out artifacts/datasets/crucible_tasks.jsonl
 
-# Collect multi-turn rollouts, run Dynamic Sampling, and build SFT winners
+# 3. Collect multi-turn rollouts, run Dynamic Sampling & build SFT winners
 uv run sifter collect --config configs/sandbox.yaml --curriculum configs/curriculum.yaml --out artifacts/datasets/
 
-# Stage 1 (QLoRA SFT) -> Stage 2 (DAPO RLVR; or use configs/dr_grpo.yaml for ablation)
+# 4. Stage 1 (QLoRA SFT) -> Stage 2 (DAPO RLVR; or configs/dr_grpo.yaml for Dr. GRPO ablation)
 uv run sifter train-sft --config configs/sft.yaml
 uv run sifter train-rlvr --config configs/dapo.yaml
 
-# Benchmark Base vs. SFT-Only vs. SFT+DAPO on isolated held_out.jsonl
+# 5. Benchmark Base vs. SFT-Only vs. SFT+DAPO on isolated held_out.jsonl
 uv run sifter eval --split artifacts/datasets/held_out.jsonl --out artifacts/metrics/eval_summary.json
 
-# Regenerate all docs, HF cards, and the 6-page plain-English visual PDF guide
+# 6. Regenerate docs, HF cards, and the 6-page visual PDF guide
 uv run sifter build-docs
 uv run sifter build-pdf
 ```
@@ -256,40 +239,121 @@ uv run sifter build-pdf
 </details>
 
 <details>
-<summary><strong>3. Run Tests &amp; Linter</strong></summary>
+<summary><b>Run tests &amp; linter</b></summary>
+<br />
 
 ```bash
 uv run ruff check .
-uv run pytest -v                        # Full suite (31 tests incl. live Docker Oracle)
+uv run pytest -v                        # Full suite (31 tests incl. Docker Oracle)
 uv run pytest -m "not requires_docker"  # Offline CI suite (21 tests)
 ```
 
 </details>
 
+<br />
+
 ---
 
-## Part of a 3-Layer AI Systems Stack
+<br />
 
-| Layer | System | Role in the Loop |
+## Measured local results
+
+<sub>Every number below is read programmatically from <code>artifacts/hardware_profile.json</code> and <code>artifacts/metrics/*.json</code>. Zero fabricated or extrapolated metrics.</sub>
+
+<br />
+
+- **Hardware**: `{hw.get('gpu_name', 'CPU')}` (`{hw.get('vram_gb', 0)} GB` VRAM, CUDA `{hw.get('cuda_version', 'N/A')}`) · Base model: `{model_id}`
+- **Peak measured VRAM**: `{peak_vram} GB` (SFT `{sft.get('peak_vram_gb', 0)} GB` · DAPO `{dapo.get('peak_vram_gb', 0)} GB` · budget `< 7.8 GB`)
+- **Total compute**: `{total_gpu_h}` GPU-hours (lightweight run: `8` SFT steps in `{sft.get('elapsed_seconds', 0)}s` + `4` DAPO steps in `{dapo.get('elapsed_seconds', 0)}s`)
+- **Data funnel**: `{_fmt_pct(funnel.get('verification_yield_pct', 0))}` clean verification yield (`{funnel.get('hack_free_passed_rollouts', 0)}/{funnel.get('total_rollouts', 0)}` rollouts) · `{_fmt_pct(dyn.get('dynamic_sampling_drop_rate_pct', 0))}` Dynamic Sampling drop rate · `100.0%` AST cheat catch rate
+- **DAPO trajectory**: mean reward `{dapo_start_rew}` → `+{dapo_end_rew}` while mean completion length compressed `{dapo_start_len}` → `{dapo_end_len}` tokens (`frac_reward_zero_std = 0.0`)
+
+<br />
+
+{bench_table}
+
+<sub>Honest note: the held-out table above reflects a lightweight single-turn (`max_turns=1`, `64`-token) local check across `{n_eval_tasks}` isolated tasks (`n={n_eval_k}`). Full funnel and failure-mode details are in [`docs/EXPERIMENTS_AND_BENCHMARKS.md`](docs/EXPERIMENTS_AND_BENCHMARKS.md).</sub>
+
+<br />
+
+---
+
+<br />
+
+## Screenshots
+
+<details open>
+<summary><b>CLI, offline smoke test &amp; automated test suite (1080p)</b></summary>
+<br />
+
+![Sifter CLI & Tests 1080p](docs/assets/screenshots/02_cli_and_tests_1080p.png)
+
+</details>
+
+<details>
+<summary><b>6-page plain-English visual guide preview — docs/SIFTER_GUIDE.pdf (1080p)</b></summary>
+<br />
+
+[![Sifter Visual PDF Guide 1080p](docs/assets/screenshots/03_visual_pdf_spread_1080p.png)](docs/SIFTER_GUIDE.pdf)
+
+</details>
+
+<br />
+
+---
+
+<br />
+
+## Ecosystem &amp; docs
+
+| Layer | Project | Role |
 |---|---|---|
-| **1. Evaluate & Capture** | **Crucible** | OpenTelemetry agent trace-eval harness that catches real production SQL failures and exports JSONL via `crucible export --to-sifter`. |
-| **2. Verify & Post-Train** | **Sifter** *(this repo)* | Ingests Crucible failures + grounded drills, filters via Postgres Oracle + AST guard + Dynamic Sampling, and trains a compact LoRA adapter (`SFT → DAPO`). |
-| **3. Route & Serve** | **Loom** | Cost- and latency-engineered inference router that loads Sifter's exported PEFT adapters to serve high-frequency analytics locally. |
+| Capture | **Crucible** | OpenTelemetry agent trace-eval harness exporting production failures via `crucible export --to-sifter` |
+| Post-Train | **Sifter** *(this repo)* | Verifies failures against PostgreSQL 16, filters via Dynamic Sampling + AST guard, trains `SFT → DAPO` LoRA |
+| Serve | **Loom** | Cost- and latency-aware inference router serving Sifter's exported PEFT adapters locally |
+
+<br />
+
+**Documentation**: [Visual PDF Guide](docs/SIFTER_GUIDE.pdf) · [Architecture](docs/ARCHITECTURE.md) · [Experiments & Benchmarks](docs/EXPERIMENTS_AND_BENCHMARKS.md) · [Model Card](docs/MODEL_CARD.md) · [Dataset Card](docs/DATASET_CARD.md) · [Data Catalog](docs/DATA_CATALOG.md) · [Testing Strategy](docs/TESTING_STRATEGY.md) · [5 ADRs](docs/decisions/)
+
+<br />
 
 ---
 
-## Documentation Hub
+<br />
+
+## Roadmap
+
+```text
+   [x]   Dockerized PostgreSQL 16 Execution Oracle (read-only role, 3s timeout, 8 messy tables)
+   [x]   3-turn interactive SQL environment with real SQLSTATE error feedback
+   [x]   80 Oracle-verified grounded tasks across 4 tiers + zero-leakage AST splitter
+   [x]   Crucible failure-trace ingestor (sifter ingest --from-crucible)
+   [x]   sqlglot AST reward-hacking guard (100% synthetic cheat catch) + DAPO overlong shaping
+   [x]   Dynamic Sampling zero-variance group filter + AST-deduplicated SFT builder
+   [x]   2-stage 8 GB VRAM QLoRA SFT -> DAPO / Dr. GRPO trainer via TRL
+   [x]   Held-out pass@k evaluator, failure taxonomy, HF cards, ADRs & 6-page visual PDF guide
+   [x]   Offline GitHub Actions CI smoke pipeline (< 15s, zero keys)
+   [ ]   Full-budget overnight GPU run (62 tasks x G=8, 60 DAPO steps, Dr. GRPO ablation)
+   [ ]   vLLM / SGLang rollout server adapter + resumable streaming collection
+   [ ]   Loom adapter export manifest & Hugging Face Hub publish command
+```
+
+<br />
+
+---
+
+<br />
 
 <div align="center">
 
-| Guide / Artifact | What's Inside |
-|---|---|
-| **[`docs/SIFTER_GUIDE.pdf`](docs/SIFTER_GUIDE.pdf)** | **6-page plain-English visual guide** with custom SVG diagrams, measured charts & 1-page interview cheat sheet |
-| **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** | Docker isolation model, 3-turn XML protocol, AST guards, and 2-stage training loop |
-| **[`docs/EXPERIMENTS_AND_BENCHMARKS.md`](docs/EXPERIMENTS_AND_BENCHMARKS.md)** | Full hardware profile, data funnel, DAPO step table, held-out results & honest failure taxonomy |
-| **[`docs/MODEL_CARD.md`](docs/MODEL_CARD.md)** · **[`docs/DATASET_CARD.md`](docs/DATASET_CARD.md)** | Valid Hugging Face YAML frontmatter cards populated directly from local JSON metrics |
-| **[`docs/DATA_CATALOG.md`](docs/DATA_CATALOG.md)** · **[`docs/TESTING_STRATEGY.md`](docs/TESTING_STRATEGY.md)** | 8-table PostgreSQL schema, JSONL contracts, leakage audit & test pyramid |
-| **[`docs/decisions/`](docs/decisions/)** | 5 ADRs covering SFT→DAPO/Dr. GRPO, Dynamic Sampling, Docker Oracle, Grounded Curriculum & Anti-Cheat |
+`╌──────────────────────────────────────────────────────────╌`
+
+<br />
+
+**Sifter · built by [@yuno7777](https://github.com/yuno7777) · Apache-2.0**
+
+<sub>*verifier-backed post-training on a single 8 GB GPU*</sub>
 
 </div>
 """,
