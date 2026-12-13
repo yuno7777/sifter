@@ -72,6 +72,7 @@ select = ["E", "F", "I", "UP", "B"]
 "curriculum/challenger.py" = ["E501"]
 "scripts/generate_docs.py" = ["E501"]
 "scripts/build_pdf_guide.py" = ["E501"]
+"scripts/capture_readme_screenshots.py" = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["sifter_core", "sandbox", "curriculum", "train", "evals", "scripts"]
